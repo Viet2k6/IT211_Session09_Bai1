@@ -1,0 +1,5 @@
+ 3 Lý do tuyệt đối không dùng System.out.println() trên Production:
+
+1. Không lưu trữ được lâu dài và dễ mất dấu vết: System.out.println() và e.printStackTrace() chỉ in log ra màn hình console. Khi server tắt hoặc khởi động lại, toàn bộ log sẽ biến mất hoàn toàn. Việc này biến hệ thống thành "hộp đen", gây bất khả thi cho việc tìm kiếm nguyên nhân lỗi sau khi sự cố xảy ra.
+2. Thiếu thông tin ngữ cảnh: Không giống như các Logging Framework chuyên dụng như SLF4J, Logback, System.out.println() không tự động đính kèm các thông tin quan trọng như: Thời gian xảy ra, Mức độ nghiêm trọng, Tên Thread đang chạy, hay Tên Class phát sinh log. Điều này làm quá trình debug gặp rất nhiều khó khăn.
+3. Ảnh hưởng hiệu năng và khó quản lý: Việc dùng System.out.println() là một thao tác đồng bộ có thể gây block luồng, làm chậm hệ thống khi lượng I/O lớn. Đồng thời, bạn không thể linh hoạt cấu hình việc bật/tắt hay phân loại log mà bắt buộc phải can thiệp sửa mã nguồn.
